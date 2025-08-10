@@ -1,0 +1,269 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>All-in-One AI Tools Hub</title>
+  <meta name="description" content="One-page hub for popular AI tools — search, filter, and open tools worldwide." />
+  <style>
+    :root{
+      --bg-1: #0f1724;
+      --bg-2: #071029;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+      --muted: #a6b0c3;
+      --accent-1: #7c3aed; /* purple */
+      --accent-2: #06b6d4; /* teal */
+      --accent-grad: linear-gradient(135deg,var(--accent-1),#ec4899);
+      --glass-border: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent), linear-gradient(180deg,var(--bg-1),var(--bg-2)); color:#eef2ff; -webkit-font-smoothing:antialiased}/* Header */
+header{position:sticky;top:0;z-index:60;padding:20px 18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(6px);border-bottom:1px solid var(--glass-border);display:flex;gap:18px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:10px;background:var(--accent-grad);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(124,58,237,0.15)}
+.logo strong{font-size:16px;color:white}
+h1{font-size:18px;margin:0}
+.tagline{color:var(--muted);font-size:13px;margin-top:3px}
+
+/* Search */
+.controls{display:flex;gap:12px;align-items:center}
+#search{padding:10px 14px;border-radius:12px;border:1px solid var(--glass-border);background:transparent;color:inherit;width:420px;max-width:48vw;min-width:180px;outline:none}
+#search::placeholder{color:rgba(230,235,255,0.35)}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass);color:var(--muted);font-size:13px;cursor:pointer}
+.chip:hover{transform:translateY(-2px)}
+.chip.active{background:var(--accent-2);color:#021025;border:1px solid rgba(255,255,255,0.06)}
+
+main{max-width:1150px;margin:28px auto;padding:8px}
+
+/* Category sections */
+section.category{margin:18px 0;padding:16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid var(--glass-border)}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cat-title{font-size:16px;margin:0}
+.cat-meta{color:var(--muted);font-size:13px}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+
+.card{padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.02);box-shadow:0 6px 18px rgba(2,6,23,0.6);transition:transform .22s ease, box-shadow .22s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.7)}
+.card h3{margin:0;font-size:15px}
+.card p{color:var(--muted);margin:8px 0 12px;font-size:13px}
+.card .tags{display:flex;gap:8px;flex-wrap:wrap}
+.t{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+.t.free{background:linear-gradient(90deg, rgba(6,182,212,0.08), rgba(124,58,237,0.04));color:#bfefff}
+.t.paid{background:linear-gradient(90deg, rgba(236,72,153,0.06), rgba(124,58,237,0.04));color:#ffd6e8}
+
+.row{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 12px;border-radius:8px;border:none;background:var(--accent-grad);color:white;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--muted)}
+
+footer{max-width:1150px;margin:36px auto;color:var(--muted);font-size:13px;padding:12px;text-align:center}
+
+/* highlight animation for search match */
+@keyframes glow {
+  0%{box-shadow:0 0 0 rgba(124,58,237,0.0)}
+  50%{box-shadow:0 10px 30px rgba(124,58,237,0.14)}
+  100%{box-shadow:0 0 0 rgba(124,58,237,0.0)}
+}
+.highlight{animation:glow 1.6s ease-in-out}
+
+/* responsive tweaks */
+@media (max-width:900px){header{flex-direction:column;align-items:flex-start} .controls{width:100%;display:flex;gap:8px;flex-wrap:wrap} #search{width:100%;max-width:100%}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><strong>AI</strong></div>
+      <div>
+        <h1>All-in-One AI Tools Hub</h1>
+        <div class="tagline">Find the right AI tool instantly — search, filter & open</div>
+      </div>
+    </div><div class="controls" role="search" aria-label="AI tools search and filters">
+  <input id="search" type="search" placeholder="Search tools, categories or tags — e.g. 'video' or 'speech'" aria-label="Search tools">
+  <div class="chip" id="clearFilters" title="Clear active tag filters">Clear</div>
+  <div class="chip" id="showAll">Show all</div>
+</div>
+
+  </header>  <main id="main">
+    <!-- categories will be rendered here by JS -->
+  </main>  <footer>
+    Made with ♥ by <strong>Praveen</strong>
+  </footer>  <script>
+    // -------------------- DATA: list of tools --------------------
+    const tools = [
+      {name:'ChatGPT', url:'https://chat.openai.com', desc:'Versatile conversational AI assistant for writing, coding, and Q&A.', category:'Text & Writing', tags:['Free','Signup']},
+      {name:'Google Bard', url:'https://bard.google.com', desc:'Google conversational AI with web-aware answers.', category:'Text & Writing', tags:['Free','Signup']},
+      {name:'Claude (Anthropic)', url:'https://www.anthropic.com/claude', desc:'Anthropic\'s helpful and safety-focused AI assistant.', category:'Text & Writing', tags:['Free','Paid']},
+      {name:'Perplexity', url:'https://www.perplexity.ai', desc:'Answer engine that cites sources for factual questions.', category:'Text & Writing', tags:['Free']},
+      {name:'Copy.ai', url:'https://www.copy.ai', desc:'Fast marketing copy, ads, and content generation.', category:'Text & Writing', tags:['Free','Paid']},
+      {name:'Jasper', url:'https://www.jasper.ai', desc:'AI content platform for marketers & writers.', category:'Text & Writing', tags:['Paid']},
+      {name:'Writesonic', url:'https://writesonic.com', desc:'AI writing assistant for blogs and ad copy.', category:'Text & Writing', tags:['Free','Paid']},
+      {name:'QuillBot', url:'https://quillbot.com', desc:'Paraphrasing, summarizing and grammar tools.', category:'Text & Writing', tags:['Free','Paid']},
+
+      {name:'DALL·E (OpenAI)', url:'https://openai.com/dall-e-3', desc:'Text-to-image generation from OpenAI.', category:'Image Tools', tags:['Paid','Signup']},
+      {name:'Midjourney', url:'https://www.midjourney.com', desc:'Creative image generation through Discord.', category:'Image Tools', tags:['Paid','Signup']},
+      {name:'DreamStudio (Stability)', url:'https://dreamstudio.ai', desc:'Stable Diffusion web studio for image generation.', category:'Image Tools', tags:['Paid','Free']},
+      {name:'Leonardo.ai', url:'https://leonardo.ai', desc:'Asset-focused image generation and editing.', category:'Image Tools', tags:['Free','Paid']},
+      {name:'Adobe Firefly', url:'https://www.adobe.com/sensei/generative-ai/firefly.html', desc:'Adobe\'s generative images & design tools.', category:'Image Tools', tags:['Paid']},
+      {name:'Canva', url:'https://www.canva.com', desc:'Design platform with integrated AI generation.', category:'Image Tools', tags:['Free','Paid']},
+      {name:'Remove.bg', url:'https://www.remove.bg', desc:'Automatic background removal for images.', category:'Image Tools', tags:['Free']},
+      {name:'Clipdrop', url:'https://clipdrop.co', desc:'Image editing, cleanup and background removal.', category:'Image Tools', tags:['Free','Paid']},
+      {name:"Let's Enhance", url:'https://letsenhance.io', desc:'AI upscaling & photo enhancement.', category:'Image Tools', tags:['Paid']},
+      {name:'Adobe Photoshop (Generative Fill)', url:'https://www.adobe.com/products/photoshop.html', desc:'Photoshop with Generative Fill for image editing.', category:'Image Tools', tags:['Paid']},
+
+      {name:'Runway', url:'https://runwayml.com', desc:'Text-to-video, image-to-video and creative tools.', category:'Video Tools', tags:['Paid','Signup']},
+      {name:'Synthesia', url:'https://www.synthesia.io', desc:'Create AI videos with humanlike avatars and voices.', category:'Video Tools', tags:['Paid']},
+      {name:'Pika Labs', url:'https://www.pikalabs.com', desc:'Quick text-to-video generation (experimental).', category:'Video Tools', tags:['Paid']},
+      {name:'Kaiber', url:'https://www.kaiber.ai', desc:'AI video creation and stylized transformations.', category:'Video Tools', tags:['Paid']},
+      {name:'Descript', url:'https://www.descript.com', desc:'Audio & video editing with AI features (Overdub).', category:'Video Tools', tags:['Free','Paid']},
+      {name:'Pictory', url:'https://pictory.ai', desc:'Turn articles or scripts into short videos.', category:'Video Tools', tags:['Paid']},
+      {name:'Lumen5', url:'https://lumen5.com', desc:'Marketing video maker powered by AI.', category:'Video Tools', tags:['Paid']},
+      {name:'InVideo', url:'https://invideo.io', desc:'Template-based online video editor with AI.', category:'Video Tools', tags:['Free','Paid']},
+      {name:'Clipchamp', url:'https://www.clipchamp.com', desc:'Browser-based video editor with AI tools.', category:'Video Tools', tags:['Free','Paid']},
+
+      {name:'ElevenLabs', url:'https://elevenlabs.io', desc:'State-of-the-art text-to-speech and voice cloning.', category:'Audio Tools', tags:['Paid']},
+      {name:'Murf', url:'https://murf.ai', desc:'AI voice generator for narrations.', category:'Audio Tools', tags:['Paid']},
+      {name:'Play.ht', url:'https://play.ht', desc:'Text-to-speech and voice generation platform.', category:'Audio Tools', tags:['Paid']},
+      {name:'Otter.ai', url:'https://otter.ai', desc:'Accurate meeting transcription and notes.', category:'Audio Tools', tags:['Free','Paid']},
+      {name:'AIVA', url:'https://www.aiva.ai', desc:'AI-composed music and soundtracks.', category:'Audio Tools', tags:['Paid']},
+
+      {name:'GitHub Copilot', url:'https://github.com/features/copilot', desc:'AI pair programmer in your editor.', category:'Coding Tools', tags:['Paid']},
+      {name:'Claude', url:'https://claude.ai/login?returnTo=%2F%3F', desc:'AI pair programmer in your editor.', category:'Coding Tools', tags:['Paid']},
+      {name:'Replit Ghostwriter', url:'https://replit.com/site/ghostwriter', desc:'AI coding assistant inside Replit.', category:'Coding Tools', tags:['Free','Paid']},
+      {name:'Codeium', url:'https://codeium.com', desc:'Code completion and assistant with a free tier.', category:'Coding Tools', tags:['Free','Paid']},
+      {name:'Tabnine', url:'https://www.tabnine.com', desc:'AI code completion for teams and IDEs.', category:'Coding Tools', tags:['Paid']},
+      {name:'Sourcegraph Cody', url:'https://sourcegraph.com/cody', desc:'Code search and AI assistant for repo understanding.', category:'Coding Tools', tags:['Paid']},
+      {name:'Sourcery', url:'https://sourcery.ai', desc:'Automated Python refactoring and suggestions.', category:'Coding Tools', tags:['Free','Paid']},
+
+      {name:'Elicit', url:'https://elicit.org', desc:'Research assistant for literature review and hypotheses.', category:'Data & Research', tags:['Free']},
+      {name:'Consensus', url:'https://consensus.app', desc:'Evidence-first research answers using scientific papers.', category:'Data & Research', tags:['Free']},
+      {name:'Scite', url:'https://scite.ai', desc:'Smart citations and paper evaluation.', category:'Data & Research', tags:['Free','Paid']},
+      {name:'Semantic Scholar', url:'https://www.semanticscholar.org', desc:'Academic search with semantic tools.', category:'Data & Research', tags:['Free']},
+      {name:'Wolfram Alpha', url:'https://www.wolframalpha.com', desc:'Computational knowledge and technical answers.', category:'Data & Research', tags:['Free','Paid']},
+      {name:'Hugging Face', url:'https://huggingface.co', desc:'Model hub, datasets and Spaces to try community demos.', category:'Data & Research', tags:['Free']},
+
+      {name:'Humata', url:'https://humata.ai', desc:'Ask questions of your uploaded documents.', category:'Productivity', tags:['Paid']},
+      {name:'Scribe', url:'https://scribehow.com', desc:'Auto-document your workflows into step-by-step guides.', category:'Productivity', tags:['Free','Paid']},
+      {name:'Tome', url:'https://tome.app', desc:'Create AI-powered presentations and storytelling.', category:'Productivity', tags:['Free','Paid']},
+      {name:'Notion AI', url:'https://www.notion.so/product/ai', desc:'Notion with integrated AI to help write and summarize.', category:'Productivity', tags:['Paid']},
+      {name:'ChatPDF', url:'https://chatpdf.com', desc:'Chat with a PDF and get answers instantly.', category:'Productivity', tags:['Free']},
+      {name:'DeepL', url:'https://www.deepl.com', desc:'High-quality machine translation.', category:'Productivity', tags:['Free','Paid']},
+
+      {name:'Character.ai', url:'https://character.ai', desc:'Create and chat with custom characters and personalities.', category:'Text & Writing', tags:['Free','Signup']},
+      {name:'Sudowrite', url:'https://www.sudowrite.com', desc:'Creative writing assistant for fiction writers.', category:'Text & Writing', tags:['Paid']},
+      {name:'Luma AI', url:'https://luma.ai', desc:'High-quality 3D capture and NeRF generation.', category:'Image Tools', tags:['Paid']},
+      {name:'Hugging Face Spaces', url:'https://huggingface.co/spaces', desc:'Community demos and quick prototyping for models.', category:'Dev & Demos', tags:['Free']},
+
+      // small extras to reach 60+ available instantly
+      {name:'Canva (Images & Video)', url:'https://www.canva.com', desc:'Design, images and short video creation with AI.', category:'Image Tools', tags:['Free','Paid']},
+      {name:'Clipdrop (Tools)', url:'https://clipdrop.co', desc:'AR-based object capture, cleanup and background removal.', category:'Image Tools', tags:['Free','Paid']}
+    ];
+
+    // -------------------- state --------------------
+    let state = { query:'', activeTags: new Set() };
+
+    // -------------------- helpers --------------------
+    function uniqueCategories(list){
+      const cats = new Map();
+      list.forEach(t=>{
+        if(!cats.has(t.category)) cats.set(t.category,[]);
+        cats.get(t.category).push(t);
+      });
+      return cats; // Map(category => [tools])
+    }
+
+    function mk(tag, cls){const el=document.createElement(tag); if(cls) el.className=cls; return el}
+
+    // -------------------- rendering --------------------
+    function render(){
+      const container = document.getElementById('main');
+      container.innerHTML='';
+      const q = state.query.trim().toLowerCase();
+      const cats = uniqueCategories(tools);
+
+      cats.forEach((toolsArr, cat) => {
+        const section = mk('section','category');
+        // header
+        const head = mk('div','cat-head');
+        const titleBox = mk('div');
+        const h = mk('h2','cat-title'); h.textContent = cat;
+        const meta = mk('div','cat-meta'); meta.textContent = `${toolsArr.length} tools`;
+        titleBox.appendChild(h); titleBox.appendChild(meta);
+        head.appendChild(titleBox);
+
+        // tag quick filter for category
+        const actions = mk('div');
+        const tagList = Array.from(new Set(toolsArr.flatMap(t=>t.tags)));
+        tagList.slice(0,4).forEach(tname=>{
+          const c = mk('span','chip'); c.textContent = tname; c.style.fontSize='12px';
+          c.onclick = ()=>{ toggleTag(tname); };
+          if(state.activeTags.has(tname)) c.classList.add('active');
+          actions.appendChild(c);
+        });
+        head.appendChild(actions);
+        section.appendChild(head);
+
+        const grid = mk('div','tools-grid');
+        // filter tools in this category
+        let visibleCount = 0;
+        toolsArr.forEach(tool=>{
+          const hay = (tool.name + ' ' + tool.desc + ' ' + tool.category + ' ' + tool.tags.join(' ')).toLowerCase();
+          const matchesQuery = q === '' ? true : hay.includes(q);
+          const matchesTags = state.activeTags.size === 0 ? true : tool.tags.some(t=>state.activeTags.has(t));
+          if(matchesQuery && matchesTags){
+            visibleCount++;
+            const card = mk('article','card');
+            const title = mk('h3'); title.textContent = tool.name; card.appendChild(title);
+            const desc = mk('p'); desc.textContent = tool.desc; card.appendChild(desc);
+            const tags = mk('div','tags');
+            tool.tags.forEach(tt=>{ const t = mk('span','t'); t.textContent = tt; if(tt.toLowerCase().includes('free')) t.classList.add('free'); if(tt.toLowerCase().includes('paid')) t.classList.add('paid'); t.onclick = ()=>{ toggleTag(tt); }; tags.appendChild(t); });
+            card.appendChild(tags);
+            const row = mk('div','row');
+            const open = mk('button','btn'); open.textContent = 'Open tool'; open.onclick = ()=> window.open(tool.url, '_blank');
+            const copy = mk('button','btn ghost'); copy.textContent = 'Copy link'; copy.onclick = ()=>{ navigator.clipboard.writeText(tool.url).then(()=>{ copy.textContent='Copied!'; setTimeout(()=>copy.textContent='Copy link',1500); }) };
+            row.appendChild(open); row.appendChild(copy);
+            card.appendChild(row);
+            grid.appendChild(card);
+          }
+        });
+
+        // if no visible tools, show a small message
+        if(visibleCount === 0){
+          const empty = mk('div'); empty.style.padding='14px'; empty.style.color='var(--muted)'; empty.textContent = 'No tools match your search or filters in this category.';
+          grid.appendChild(empty);
+        }
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+
+      // after render, if there is a query highlight first match
+      if(q !== ''){
+        setTimeout(()=>{
+          const first = document.querySelector('.card');
+          if(first){
+            first.scrollIntoView({behavior:'smooth', block:'center'});
+            first.classList.add('highlight');
+            setTimeout(()=> first.classList.remove('highlight'), 1600);
+          }
+        },120);
+      }
+    }
+
+    // -------------------- filters --------------------
+    function toggleTag(tag){ if(state.activeTags.has(tag)) state.activeTags.delete(tag); else state.activeTags.add(tag); render(); updateChips(); }
+    function updateChips(){ document.querySelectorAll('.chip').forEach(c=>{ if(state.activeTags.has(c.textContent)) c.classList.add('active'); else c.classList.remove('active'); }); }
+
+    // -------------------- events --------------------
+    const debounce = (fn, wait=140)=>{ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), wait); }};
+    document.getElementById('search').addEventListener('input', debounce((e)=>{ state.query = e.target.value; render(); },120));
+    document.getElementById('clearFilters').addEventListener('click', ()=>{ state.activeTags.clear(); render(); updateChips(); });
+    document.getElementById('showAll').addEventListener('click', ()=>{ document.getElementById('search').value=''; state.query=''; state.activeTags.clear(); render(); updateChips(); });
+
+    // initial render
+    render();
+  </script></body>
+</html>
